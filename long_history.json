@@ -6268,6 +6268,33 @@
       "playlist": "ok",
       "privacy": "public",
       "yt_channel": "سَكينة يومية Daily Sakina"
+    },
+    {
+      "date": "2026-11-29T11:05:53+00:00",
+      "slot_key": "en-1-2026-11-29",
+      "channel": "en",
+      "slot": 1,
+      "kind": "surah",
+      "key": "52",
+      "reciter": "abdulbasit",
+      "minutes": 8.3,
+      "title": "Surah At-Tur (The Mount) Full | Calm Quran Recitation with English Translation",
+      "backgrounds": [
+        "pexels:28759832",
+        "pexels:39597948",
+        "pexels:16123352",
+        "pexels:36352166",
+        "pexels:12858363",
+        "pexels:35331259",
+        "pexels:17808869",
+        "pexels:12607634"
+      ],
+      "video_id": "N5rhGLqi3ts",
+      "url": "https://youtu.be/N5rhGLqi3ts",
+      "thumbnail": "ok",
+      "playlist": "ok",
+      "privacy": "public",
+      "yt_channel": "Daily Serenity"
     }
   ]
 }
