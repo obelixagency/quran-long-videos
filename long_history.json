@@ -6322,6 +6322,33 @@
       "playlist": "ok",
       "privacy": "public",
       "yt_channel": "سَكينة يومية Daily Sakina"
+    },
+    {
+      "date": "2026-11-29T23:05:53+00:00",
+      "slot_key": "en-2-2026-11-29",
+      "channel": "en",
+      "slot": 2,
+      "kind": "sleep",
+      "key": "sleep",
+      "reciter": "tablawi",
+      "minutes": 21.3,
+      "title": "Quran Before Sleep | Ayat al-Kursi, Al-Baqarah Ending, As-Sajdah, Al-Mulk & the 3 Quls",
+      "backgrounds": [
+        "pexels:34623325",
+        "pexels:28100361",
+        "pexels:16681521",
+        "pexels:5308819",
+        "pexels:30550598",
+        "pexels:39367821",
+        "pexels:35274206",
+        "pexels:2888384"
+      ],
+      "video_id": "-cFgD0ScPj0",
+      "url": "https://youtu.be/-cFgD0ScPj0",
+      "thumbnail": "ok",
+      "playlist": "ok",
+      "privacy": "public",
+      "yt_channel": "Daily Serenity"
     }
   ]
 }
