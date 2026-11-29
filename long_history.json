@@ -6241,6 +6241,33 @@
       "playlist": "ok",
       "privacy": "public",
       "yt_channel": "Daily Serenity"
+    },
+    {
+      "date": "2026-11-29T04:05:59+00:00",
+      "slot_key": "ar-1-2026-11-29",
+      "channel": "ar",
+      "slot": 1,
+      "kind": "surah",
+      "key": "53",
+      "reciter": "tablawi",
+      "minutes": 8.8,
+      "title": "سورة النجم كاملة | الشيخ محمد الطبلاوي | تلاوة هادئة مع الآيات",
+      "backgrounds": [
+        "pexels:34310233",
+        "pexels:20698334",
+        "pexels:10397245",
+        "pexels:14949314",
+        "pexels:37239462",
+        "pexels:16681526",
+        "pexels:12047275",
+        "pexels:17302276"
+      ],
+      "video_id": "u73h7oecwfY",
+      "url": "https://youtu.be/u73h7oecwfY",
+      "thumbnail": "ok",
+      "playlist": "ok",
+      "privacy": "public",
+      "yt_channel": "سَكينة يومية Daily Sakina"
     }
   ]
 }
