@@ -6214,6 +6214,33 @@
       "playlist": "ok",
       "privacy": "public",
       "yt_channel": "سَكينة يومية Daily Sakina"
+    },
+    {
+      "date": "2026-11-28T23:06:03+00:00",
+      "slot_key": "en-2-2026-11-28",
+      "channel": "en",
+      "slot": 2,
+      "kind": "juz",
+      "key": "24",
+      "reciter": "husary",
+      "minutes": 82.4,
+      "title": "Juz 24 Full | Beautiful Quran Recitation with English Translation",
+      "backgrounds": [
+        "pexels:28112530",
+        "pexels:38367288",
+        "pexels:36998594",
+        "pexels:37136612",
+        "pexels:19757243",
+        "pexels:35282899",
+        "pexels:28638599",
+        "pexels:27919158"
+      ],
+      "video_id": "qB2gyrEzDNc",
+      "url": "https://youtu.be/qB2gyrEzDNc",
+      "thumbnail": "ok",
+      "playlist": "ok",
+      "privacy": "public",
+      "yt_channel": "Daily Serenity"
     }
   ]
 }
