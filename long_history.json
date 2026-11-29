@@ -6295,6 +6295,33 @@
       "playlist": "ok",
       "privacy": "public",
       "yt_channel": "Daily Serenity"
+    },
+    {
+      "date": "2026-11-29T16:06:00+00:00",
+      "slot_key": "ar-2-2026-11-29",
+      "channel": "ar",
+      "slot": 2,
+      "kind": "sleep",
+      "key": "sleep",
+      "reciter": "minshawi",
+      "minutes": 19.5,
+      "title": "قرآن قبل النوم | آية الكرسي وخواتيم البقرة والسجدة والملك والمعوذات | الشيخ محمد صديق المنشاوي",
+      "backgrounds": [
+        "pexels:5832128",
+        "pexels:5173766",
+        "pexels:16753320",
+        "pexels:18933974",
+        "pexels:28427111",
+        "pexels:16905150",
+        "pexels:5004222",
+        "pexels:25621510"
+      ],
+      "video_id": "IKqKfzTF_4A",
+      "url": "https://youtu.be/IKqKfzTF_4A",
+      "thumbnail": "ok",
+      "playlist": "ok",
+      "privacy": "public",
+      "yt_channel": "سَكينة يومية Daily Sakina"
     }
   ]
 }
