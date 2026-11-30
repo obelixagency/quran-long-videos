@@ -47,6 +47,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Load history from Cloudflare KV
+        env:
+          CF_ACCOUNT_ID: ${{ vars.CF_ACCOUNT_ID }}
+          CF_KV_NAMESPACE_ID: ${{ vars.CF_KV_NAMESPACE_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          pip install -q requests >/dev/null 2>&1 || true
+          python scripts/state.py pull
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -72,6 +81,9 @@ jobs:
               if [ "$EXP" -gt "$NOW" ]; then EXP=$((EXP - 86400)); fi
               LATE=$(( (NOW - EXP) / 60 )); echo "cron $CRON started $LATE min late"
               if [ "$LATE" -gt 180 ]; then echo "Too late for this time slot - skipping."; echo "skip=1" >> $GITHUB_OUTPUT; fi
+              # the Cloudflare scheduler Worker starts every slot on time (workflow_dispatch); GitHub's own cron
+              # runs start hours late, so they are skipped while the repo variable EXTERNAL_SCHEDULER is "true"
+              if [ "${{ vars.EXTERNAL_SCHEDULER }}" = "true" ]; then echo "Started by the Cloudflare scheduler instead - skipping."; echo "skip=1" >> $GITHUB_OUTPUT; fi
               A="$A --channel $C --slot $S"
             fi
           else
@@ -107,36 +119,19 @@ jobs:
             out_long/*.txt
           retention-days: 14
 
-      - name: Save history, English data & preview frames
+      - name: Save history (Cloudflare KV) & English data
         if: always()
+        env:
+          CF_ACCOUNT_ID: ${{ vars.CF_ACCOUNT_ID }}
+          CF_KV_NAMESPACE_ID: ${{ vars.CF_KV_NAMESPACE_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
         run: |
-          if [ -n "${{ inputs.preview }}" ] && [ -d out_long/frames ]; then
-            rm -rf previews && mkdir -p previews && cp out_long/frames/*.jpg out_long/thumbnail.jpg previews/ 2>/dev/null || true
+          # history -> Cloudflare KV, merged with what is there (two videos can finish at the same time)
+          python scripts/state.py push long_history.json
+          # data/en is one-time English setup data that almost never changes: it stays in git
+          if [ -n "$(git status --porcelain data/en)" ]; then
+            git config user.name "quran-reels-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add data/en && git commit -q -m "long video: English data ${{ github.run_number }}"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
           fi
-          git config user.name "quran-reels-bot"
-          git config user.email "actions@users.noreply.github.com"
-          # Two videos can finish at the same time – never lose a history entry: start from the
-          # newest main every try and add this run's entries to it.
-          mkdir -p /tmp/keep
-          for p in long_history.json data/en previews; do if [ -e "$p" ]; then cp -r "$p" /tmp/keep/; fi; done
-          for i in 1 2 3 4 5; do
-            git fetch -q origin main && git reset -q --hard origin/main
-            for p in data/en previews; do
-              b=$(basename "$p")
-              if [ -e "/tmp/keep/$b" ]; then rm -rf "$p"; mkdir -p "$(dirname "$p")"; cp -r "/tmp/keep/$b" "$p"; fi
-            done
-            python3 - <<'PY'
-          import json, os
-          mine = json.load(open("/tmp/keep/long_history.json")) if os.path.exists("/tmp/keep/long_history.json") else {"videos": []}
-          cur = json.load(open("long_history.json")) if os.path.exists("long_history.json") else {"videos": []}
-          seen = {(v.get("video_id"), v.get("date")) for v in cur["videos"]}
-          cur["videos"] += [v for v in mine["videos"] if (v.get("video_id"), v.get("date")) not in seen]
-          cur["videos"].sort(key=lambda v: v.get("date", ""))
-          with open("long_history.json", "w", encoding="utf-8") as f:
-              json.dump(cur, f, ensure_ascii=False, indent=2)
-          PY
-            for p in long_history.json data/en previews; do if [ -e "$p" ]; then git add "$p"; fi; done
-            if git diff --cached --quiet; then echo "nothing to save"; break; fi
-            if git commit -q -m "long video: ${{ github.run_number }}" && git push -q; then echo "saved"; break; fi
-            echo "push failed (try $i) - retrying"; sleep $((i * 5))
-          done
