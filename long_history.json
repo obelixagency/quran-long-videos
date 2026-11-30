@@ -6349,6 +6349,33 @@
       "playlist": "ok",
       "privacy": "public",
       "yt_channel": "Daily Serenity"
+    },
+    {
+      "date": "2026-11-30T04:05:53+00:00",
+      "slot_key": "ar-1-2026-11-30",
+      "channel": "ar",
+      "slot": 1,
+      "kind": "surah",
+      "key": "54",
+      "reciter": "ayyoub",
+      "minutes": 9.5,
+      "title": "سورة القمر كاملة | الشيخ محمد أيوب | تلاوة هادئة مع الآيات",
+      "backgrounds": [
+        "pexels:38500911",
+        "pexels:25772371",
+        "pexels:10522339",
+        "pexels:36657220",
+        "pexels:27048537",
+        "pexels:4739662",
+        "pexels:4922981",
+        "pexels:15405311"
+      ],
+      "video_id": "31kIptwgPrI",
+      "url": "https://youtu.be/31kIptwgPrI",
+      "thumbnail": "ok",
+      "playlist": "ok",
+      "privacy": "public",
+      "yt_channel": "سَكينة يومية Daily Sakina"
     }
   ]
 }
