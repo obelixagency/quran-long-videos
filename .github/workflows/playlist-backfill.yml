@@ -19,6 +19,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q requests Pillow numpy
+      - name: Load history from Cloudflare KV
+        env:
+          CF_ACCOUNT_ID: ${{ vars.CF_ACCOUNT_ID }}
+          CF_KV_NAMESPACE_ID: ${{ vars.CF_KV_NAMESPACE_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: python scripts/state.py pull
       - name: Add every published long video to its playlist (skips ones already there)
         env:
           CH: ${{ matrix.channel }}
